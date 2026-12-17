@@ -2,346 +2,743 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="author" content="Devcrud">
-    <title>Amir Jamali</title>
-    <!-- font icons -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Amir Jamali is a software engineer and AI platform architect working on AI middleware, LLM observability, and backend systems.">
+    <meta name="author" content="Amir Jamali">
+    <title>Amir Jamali — AI Platform Architect</title>
     <link rel="stylesheet" href="assets/vendors/themify-icons/css/themify-icons.css">
-    <!-- Bootstrap + Steller main styles -->
-	<link rel="stylesheet" href="assets/css/steller.css">
-</head>
-<body data-spy="scroll" data-target=".navbar" data-offset="40" id="home">
+    <link rel="stylesheet" href="assets/css/steller.css">
+    <style>
+        :root {
+            --ink: #172a2b;
+            --muted: #647274;
+            --accent: #287c70;
+            --accent-dark: #1d6259;
+            --paper: #f7f8f5;
+            --line: #e2e8e3;
+            --surface: #fff;
+        }
 
-    <!-- Page navigation -->
-    <nav class="navbar navbar-expand-lg navbar-light fixed-top" data-spy="affix" data-offset-top="0">
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 88px;
+        }
+
+        body {
+            color: var(--ink);
+            background: var(--paper);
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        a {
+            color: var(--accent);
+        }
+
+        a:hover {
+            color: var(--accent-dark);
+        }
+
+        .site-nav {
+            background: rgba(247, 248, 245, .94);
+            border-bottom: 1px solid rgba(226, 232, 227, .8);
+            backdrop-filter: blur(12px);
+        }
+
+        .site-nav .container {
+            min-height: 74px;
+        }
+
+        .brand {
+            color: var(--ink);
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: -.04em;
+        }
+
+        .brand:hover {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            display: inline-grid;
+            width: 36px;
+            height: 36px;
+            margin-right: 9px;
+            place-items: center;
+            border-radius: 11px;
+            color: #fff;
+            background: var(--ink);
+            font-size: .85rem;
+            letter-spacing: -.03em;
+        }
+
+        .site-nav .nav-link {
+            padding: .55rem .85rem !important;
+            color: var(--muted);
+            font-size: .9rem;
+            font-weight: 500;
+        }
+
+        .site-nav .nav-link:hover,
+        .site-nav .nav-link:focus {
+            color: var(--accent);
+        }
+
+        .hero {
+            padding: 145px 0 86px;
+        }
+
+        .hero-copy {
+            max-width: 660px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 20px;
+            color: var(--accent);
+            font-size: .76rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            width: 24px;
+            height: 1px;
+            background: currentColor;
+            content: "";
+        }
+
+        .hero h1 {
+            max-width: 680px;
+            margin: 0 0 20px;
+            font-size: clamp(2.6rem, 6vw, 4.65rem);
+            font-weight: 650;
+            letter-spacing: -.065em;
+            line-height: 1.08;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero-lead {
+            max-width: 590px;
+            margin-bottom: 28px;
+            color: var(--muted);
+            font-size: 1.08rem;
+        }
+
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .button-primary,
+        .button-secondary {
+            display: inline-flex;
+            min-height: 46px;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 10px 18px;
+            border: 1px solid var(--ink);
+            border-radius: 7px;
+            font-size: .9rem;
+            font-weight: 600;
+            transition: background .2s ease, color .2s ease, transform .2s ease;
+        }
+
+        .button-primary {
+            color: #fff;
+            background: var(--ink);
+        }
+
+        .button-primary:hover {
+            color: #fff;
+            background: var(--accent-dark);
+            border-color: var(--accent-dark);
+            text-decoration: none;
+            transform: translateY(-2px);
+        }
+
+        .button-secondary {
+            color: var(--ink);
+            background: transparent;
+        }
+
+        .button-secondary:hover {
+            color: var(--accent-dark);
+            border-color: var(--accent);
+            text-decoration: none;
+        }
+
+        .hero-note {
+            color: var(--muted);
+            font-size: .84rem;
+        }
+
+        .hero-note strong {
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        .portrait-wrap {
+            position: relative;
+            max-width: 350px;
+            margin: 0 auto;
+            padding: 0 14px 14px 0;
+        }
+
+        .portrait-wrap::after {
+            position: absolute;
+            z-index: -1;
+            right: 0;
+            bottom: 0;
+            width: 76%;
+            height: 76%;
+            border-radius: 18px;
+            background: #dcebe3;
+            content: "";
+        }
+
+        .portrait {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            border-radius: 18px;
+            object-fit: cover;
+            object-position: center 35%;
+        }
+
+        .portrait-caption {
+            position: absolute;
+            right: -14px;
+            bottom: 30px;
+            max-width: 215px;
+            padding: 14px 17px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--surface);
+            box-shadow: 0 12px 35px rgba(23, 42, 43, .08);
+        }
+
+        .portrait-caption strong,
+        .portrait-caption span {
+            display: block;
+        }
+
+        .portrait-caption strong {
+            font-size: .88rem;
+        }
+
+        .portrait-caption span {
+            color: var(--muted);
+            font-size: .76rem;
+        }
+
+        .content-section {
+            padding: 82px 0;
+        }
+
+        .section-border {
+            border-top: 1px solid var(--line);
+        }
+
+        .section-heading {
+            max-width: 660px;
+            margin-bottom: 38px;
+        }
+
+        .section-heading .eyebrow {
+            margin-bottom: 12px;
+        }
+
+        .section-heading h2 {
+            margin-bottom: 12px;
+            font-size: clamp(1.8rem, 3vw, 2.55rem);
+            font-weight: 650;
+            letter-spacing: -.05em;
+            line-height: 1.2;
+        }
+
+        .section-heading p {
+            margin-bottom: 0;
+            color: var(--muted);
+        }
+
+        .about-copy {
+            max-width: 740px;
+            color: var(--muted);
+        }
+
+        .about-copy p:last-child {
+            margin-bottom: 0;
+        }
+
+        .experience-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 30px;
+        }
+
+        .experience-item {
+            padding: 20px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, .6);
+        }
+
+        .experience-item .date {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--accent);
+            font-size: .76rem;
+            font-weight: 700;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+
+        .experience-item h3 {
+            margin-bottom: 4px;
+            font-size: 1rem;
+            font-weight: 650;
+        }
+
+        .experience-item p {
+            margin: 0;
+            color: var(--muted);
+            font-size: .88rem;
+        }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .expertise-card {
+            height: 100%;
+            padding: 22px 20px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--surface);
+        }
+
+        .expertise-card .ti {
+            display: inline-block;
+            margin-bottom: 18px;
+            color: var(--accent);
+            font-size: 1.25rem;
+        }
+
+        .expertise-card h3 {
+            margin-bottom: 10px;
+            font-size: 1rem;
+            font-weight: 650;
+        }
+
+        .expertise-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: .86rem;
+            line-height: 1.7;
+        }
+
+        .publication-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .publication-card {
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--surface);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .publication-card:hover {
+            box-shadow: 0 15px 35px rgba(23, 42, 43, .08);
+            transform: translateY(-4px);
+        }
+
+        .publication-image {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .publication-body {
+            padding: 20px;
+        }
+
+        .publication-type {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--accent);
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .publication-body h3 {
+            min-height: 52px;
+            margin-bottom: 16px;
+            font-size: 1rem;
+            font-weight: 650;
+            line-height: 1.5;
+        }
+
+        .publication-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: .86rem;
+            font-weight: 600;
+        }
+
+        .contact-section {
+            padding: 72px 0;
+            color: #fff;
+            background: var(--ink);
+        }
+
+        .contact-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+        }
+
+        .contact-section .eyebrow {
+            color: #9bd0c2;
+        }
+
+        .contact-section h2 {
+            margin-bottom: 10px;
+            font-size: clamp(1.8rem, 4vw, 2.7rem);
+            font-weight: 650;
+            letter-spacing: -.05em;
+        }
+
+        .contact-section p {
+            max-width: 520px;
+            margin: 0;
+            color: #bdc9c7;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .contact-section .button-primary {
+            color: var(--ink);
+            border-color: #fff;
+            background: #fff;
+        }
+
+        .contact-section .button-primary:hover {
+            color: #fff;
+            border-color: var(--accent);
+            background: var(--accent);
+        }
+
+        .contact-section .button-secondary {
+            color: #fff;
+            border-color: #6d807d;
+        }
+
+        .contact-section .button-secondary:hover {
+            color: #fff;
+            border-color: #fff;
+        }
+
+        .site-footer {
+            padding: 20px 0;
+            color: var(--muted);
+            background: var(--ink);
+            border-top: 1px solid rgba(255, 255, 255, .12);
+            font-size: .8rem;
+        }
+
+        .site-footer .container {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        @media (max-width: 991.98px) {
+            .expertise-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .portrait-wrap {
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .site-nav .container {
+                min-height: 66px;
+            }
+
+            .site-nav .navbar-collapse {
+                padding: 8px 0 14px;
+            }
+
+            .site-nav .nav-link {
+                padding: .55rem 0 !important;
+            }
+
+            .hero {
+                padding: 112px 0 64px;
+            }
+
+            .hero-portrait {
+                margin-top: 48px;
+            }
+
+            .content-section {
+                padding: 64px 0;
+            }
+
+            .publication-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .publication-image {
+                height: 220px;
+            }
+
+            .publication-body h3 {
+                min-height: 0;
+            }
+
+            .contact-inner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .experience-list,
+            .expertise-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portrait-caption {
+                right: 0;
+            }
+
+            .site-footer .container {
+                flex-direction: column;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+<body id="home">
+    <nav class="navbar navbar-expand-md fixed-top site-nav" aria-label="Main navigation">
         <div class="container">
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <a class="brand d-flex align-items-center" href="#home">
+                <span class="brand-mark" aria-hidden="true">AJ</span>
+                Amir Jamali
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav ml-auto align-items-center">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#about">About</a>
-                    </li>                
-                    <li class="nav-item">
-                        <a class="nav-link" href="#service">What I Do</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#research">Research</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#contact">Contact</a>
-                    </li>
+            <div class="collapse navbar-collapse" id="mainNavigation">
+                <ul class="navbar-nav ml-auto align-items-md-center">
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#expertise">Expertise</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#research">Research</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
                 </ul>
             </div>
-        </div>          
+        </div>
     </nav>
-    <!-- End of page navibation -->
-    
-    <!-- About section -->
-    <section id="about" class="section mt-3">
-        <div class="container mt-5">
-            <div class="row text-center text-md-left">
-                <div class="col-md-3">
-                    <img src="assets/imgs/am.jpg" alt="" class="img-thumbnail mb-4" style="border-radius: 50%;">
-                </div>
-                <div class="pl-md-4 col-md-9">
-                    <h6 class="title">Amir Jamali</h6>
-                    <p class="title" style="font-size: 15px;">Software engineer </br> Experienced in data science</p>
-                    <p>
-                    I completed my Bachelor's degree in Industrial Engineering, but eventually, I realized that I lacked passion for this
-                    field. Instead, I had a strong interest in computers. Consequently, I started taking various computer-related courses. I
-                    began by pursuing Microsoft Certified IT Professional courses in Tehran Institute of Technology, focusing on areas such as Network+, Active Directory, and
-                    Network Infrastructure.</p>
-                    <p>
-                    Building upon my background in MCITP, I developed an interest in programming and understanding its underlying structure.
-                    At this point, I felt that I might be ready to establish my own business. As a result, I launched several startups,
-                    including an Online Shop, Online Programming Tutorials, and a Learning Management
-                    System (class724.ir, 2015), among others.
-                    </p>
-                    <p>
-                    Following these experiences, I pursued a Master's degree in Information Technology Management - Ecommerce. During my
-                    studies, I discovered my passion for Machine Learning and Data Mining, which aligned perfectly with my enthusiasm for
-                    mathematics and statistics. During my exploration of Machine Learning, I became acquainted with Quantum Computing (QML)
-                    and its profound impact on our future.
-                    </p>
-                    <p>
-                    In 2021 - 2022, I had the opportunity to work as a Senior Sofware Engineer at Enviroble Ltd (UCL BaseKX - UK), where I honed my skills in utilizing machine
-                    learning techniques with large amounts of data.
-                    </p>
-                    <p>
-                    Following that, in 2023 - 2026, I served as a Software Engineer at Pangian (USA), focusing on large-scale distributed architectures and backend infrastructure.
-                    </p>
+
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <div class="hero-copy">
+                            <p class="eyebrow">Founder &amp; CTO · AI platform architect</p>
+                            <h1 id="hero-title">Building thoughtful software for <span>complex problems.</span></h1>
+                            <p class="hero-lead">I build practical software for complex problems, with a focus on AI-enabled systems, backend engineering, and data.</p>
+                            <div class="button-row">
+                                <a class="button-primary" href="#research">Explore my research <i class="ti-arrow-down" aria-hidden="true"></i></a>
+                                <a class="button-secondary" href="mailto:mohammadamirjamali2020@gmail.com">Get in touch</a>
+                            </div>
+                            <p class="hero-note"><strong>Currently building:</strong> XAIDeep</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 hero-portrait">
+                        <div class="portrait-wrap">
+                            <img class="portrait" src="assets/imgs/am.jpg" alt="Portrait of Amir Jamali">
+                            <div class="portrait-caption">
+                                <strong>Amir Jamali</strong>
+                                <span>Software engineer &amp; AI platform architect</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Service section -->
-    <section id="service" class="section">
-        <div class="container text-center">
-            <h6 class="section-title mb-4">What I Do</h6>
-            <p class="mb-5 pb-4">Areas of expertise and passions</p>
-            <!-- Web Developer-->
-                <div class="row justify-content-between">
-                    <div class="col-md-3">
-                        <h3 class="components-section-title font-weight-normal mt-5" style="font-weight: bold;">Web Developer</h3>
-                         </br>
-                        <hr>
-                        <small style="font-weight: bold;">Python </small>
-                        </br>
-                        <small>(Django, Redis, Celery, PyTest, Locust, Silk, NumPy, SciPy)</small>
-                        <div class="progress mt-2 mb-3">
-                            <div class="progress-bar bg-info" role="progressbar" style="width: 90%" aria-valuenow="25" aria-valuemin="0"
-                                aria-valuemax="100"><span>95%</span></div>
-                        </div>
-
-                        <small style="font-weight: bold;">JS </small>
-                        </br>
-                        <small>(JavaScript, Node, React, AJAX, NextJs, Express, Redux, Socket.io, Angular, TypeScript)</small>
-                        <div class="progress mt-2 mb-3">
-                            <div class="progress-bar bg-info" role="progressbar" style="width: 78%" aria-valuenow="25" aria-valuemin="0"
-                                aria-valuemax="100"><span>78%</span></div>
-                        </div>
-
-                        <small style="font-weight: bold;">Php </small>
-                            </br>
-                       <small>(Fullstack Wordpress Developer)</small>
-                        <div class="progress mt-2 mb-3">
-                            <div class="progress-bar bg-info" role="progressbar" style="width: 100%" aria-valuenow="25" aria-valuemin="0"
-                                aria-valuemax="100"><span>100%</span></div>
-                        </div>
-                        <small style="font-weight: bold;">JAVA </small>
-                            </br>
-                        <div class="progress mt-2 mb-3">
-                            <div class="progress-bar bg-info" role="progressbar" style="width: 45%" aria-valuenow="25" aria-valuemin="0"
-                                aria-valuemax="100"><span>40%</span></div>
-                        </div>
-						<small style="font-weight: bold;">C, x86-64 Assembly</small>
-                            </br>
-                        <div class="progress mt-2 mb-3">
-                            <div class="progress-bar bg-info" role="progressbar" style="width: 70%" aria-valuenow="25" aria-valuemin="0"
-                                aria-valuemax="100"><span>70%</span></div>
-                        </div>
-                        <small style="font-weight: bold;">Database </small>
-                        </br>
-                        <small>(Postgresql, Mongo, Cassandra, Mysql)</small>
-                        <div class="progress mt-2 mb-3">
-                            <div class="progress-bar bg-info" role="progressbar" style="width: 100%" aria-valuenow="25" aria-valuemin="0"
-                                aria-valuemax="100"><span>100%</span></div>
-                        </div>
-                    </div>
-            <!--End of Web Developer-->
-            <!-- Systems design-->
-                    <div class="col-md-3">
-                        <h3 class="components-section-title font-weight-normal mt-5" style="font-weight: bold;">Systems Design</h3>
-                        </br>
-                        <hr>
-                        <small style="font-weight: bold;">Architecture </small>
-                        </br>
-                        <small>(Monolithic, SOA, Microservices)</small>
-                        <div class="progress mt-2 mb-3">
-                            <div class="progress-bar bg-info" role="progressbar" style="width: 60%" aria-valuenow="25" aria-valuemin="0"
-                                aria-valuemax="100"><span>60%</span></div>
-                        </div>
-                    
-                        <small style="font-weight: bold;">Softwares</small>
-                        </br>
-                        <small>(RabbitMQ, , Kafka)</small>
-                        <div class="progress mt-2 mb-3">
-                            <div class="progress-bar bg-info" role="progressbar" style="width: 65%" aria-valuenow="25" aria-valuemin="0"
-                                aria-valuemax="100"><span>65%</span></div>
-                        </div>
-                    
-                        <small style="font-weight: bold;">DevOps</small>
-                        </br>
-                        <small>(AWS DevOps, GCP, GitLab, Github, Travis-CI, Jenkins, Terraform, Ansible, K8S, Docker)</small>
-                        <div class="progress mt-2 mb-3">
-                            <div class="progress-bar bg-info" role="progressbar" style="width: 70%" aria-valuenow="25" aria-valuemin="0"
-                                aria-valuemax="100"><span>70%</span></div>
-                        </div>
-                    </div>
-            <!-- End of Systems design-->
-            <!-- Expert Advisor Programing-->
-                    <div class="col-md-3">
-                        <h3 class="components-section-title font-weight-normal mt-5" style="font-weight: bold;">Expert Advisor <h5>Programing </h5></h3>
-                        <hr>
-                        <small style="font-weight: bold;">Python </small>
-                        </br>
-                        </br>
-                        <div class="progress mt-2 mb-3">
-                            <div class="progress-bar bg-info" role="progressbar" style="width: 80%" aria-valuenow="25" aria-valuemin="0"
-                                aria-valuemax="100"><span>80%</span></div>
-                        </div>
-                    
-                        <small style="font-weight: bold;">MQL(C++) </small>
-                        </br>
-                        </br>
-                        <div class="progress mt-2 mb-3">
-                            <div class="progress-bar bg-info" role="progressbar" style="width: 98%" aria-valuenow="25" aria-valuemin="0"
-                                aria-valuemax="100"><span>98%</span></div>
-                        </div>
-                    </div>
-            <!-- End of Expert Advisor Programing-->
-
-            <!-- Machine Learning-->
-                    <div class="col-md-3">
-                        <h3 class="components-section-title font-weight-normal mt-5" style="font-weight: bold;">Machine Learning</h3>
-                            </br>
-                        <hr>
-                        <small style="font-weight: bold;">Supervised Learning</small>
-                        </br>
-                        <small>(BNN, RNN, ARIMA)</small>
-                        <div class="progress mt-2 mb-3">
-                            <div class="progress-bar bg-info" role="progressbar" style="width: 60%" aria-valuenow="25" aria-valuemin="0"
-                                aria-valuemax="100"><span>60%</span></div>
-                        </div>
-                    
-                        <small style="font-weight: bold;">Unsupervised Learning </small>
-                        </br>
-                        <small>(K-means Clustering, Gaussian Mixture Models)</small>
-                        <div class="progress mt-2 mb-3">
-                            <div class="progress-bar bg-info" role="progressbar" style="width: 30%" aria-valuenow="25" aria-valuemin="0"
-                                aria-valuemax="100"><span>30%</span></div>
-                        </div>
-                    
-                        <small style="font-weight: bold;">Reinforcement Learning</small>
-                        </br>
-                        <small>(DQN, PPO, AlphaGo & MuZero)</small>
-                        </br>
-                        <small></small>
-                        <div class="progress mt-2 mb-3">
-                            <div class="progress-bar bg-info" role="progressbar" style="width: 75%" aria-valuenow="25" aria-valuemin="0"
-                                aria-valuemax="100"><span>75%</span></div>
-                        </div>
-                        <small style="font-weight: bold;">Hybrid Machine Learning </small>
-                        </br>
-                        <small>(QML, QSVM, QAOA)</small>
-                        <div class="progress mt-2 mb-3">
-                            <div class="progress-bar bg-info" role="progressbar" style="width: 45%" aria-valuenow="45" aria-valuemin="0"
-                                aria-valuemax="100"><span>45%</span></div>
-                        </div>
-                        <small style="font-weight: bold;">Programing With</small>
-                        </br>
-                        <small>(Cirq, Qiskit, scikit-learn, TensorFlow)</small>
-                        <div class="progress mt-2 mb-3">
-                            <div class="progress-bar bg-info" role="progressbar" style="width: 85%" aria-valuenow="25" aria-valuemin="0"
-                                aria-valuemax="100"><span>85%</span></div>
-                        </div>
-                    </div>
-            <!--End of Machine Learning-->
+        <section class="content-section section-border" id="about" aria-labelledby="about-title">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">A little about me</p>
+                    <h2 id="about-title">A practical path into technology.</h2>
                 </div>
-        </div>
-    </section>
-    <!-- End of Sectoin -->
-
-    <!-- research section -->
-    <section id="research" class="section">
-        <div class="container text-center">
-            <h6 class="section-title mb-4">Research and Publications</h6>
-
-            <div class="row">
-                <div class="col-sm-4">
-                    <div class="img-wrapper">
-                        <img src="assets/imgs/btc.png" alt="">
-                        <div class="overlay">
-                            <div class="overlay-infos">
-                                <h5>Master Thesis</h5>
-                                <h6>Predicting Bitcoin price using Bayesian Neural Network</h6>
-                                <a href="assets/docs/Master_thesis.pdf"><i class="ti-link"></i></a>
-                            </div>  
-                        </div>
-                    </div>              
+                <div class="about-copy">
+                    <p>My academic path began in Industrial Engineering and continued with a Master's in Information Technology Management (E-commerce). Along the way, an interest in computers grew into hands-on work in software, data, and machine learning.</p>
+                    <p>I've built products and startups, worked with large-scale data, and focused on dependable software. I now explore AI middleware, LLM observability, and practical RAG workflows.</p>
                 </div>
-                <div class="col-sm-4">
-                    <div class="img-wrapper">
-                        <img src="assets/imgs/qun.avif" alt="">
-                        <div class="overlay">
-                            <div class="overlay-infos">
-                                <h5>Conferance Paper</h5>
-                                <h6>An introduction to quantum computing; </br>Advantages and challenges</h6>
-                                <a href="assets/docs/Quantom_computing.pdf"><i class="ti-link"></i></a>
-                            </div>  
-                        </div>
-                    </div>              
-                </div>
-                <div class="col-sm-4">
-                    <div class="img-wrapper">
-                        <img src="assets/imgs/gen.png" alt="">
-                        <div class="overlay">
-                            <div class="overlay-infos">
-                                <h5>Conferance Paper</h5>
-                               <h9>Comparison of the Local Generalization Error model with the Exponential Moving Average for selecting high-return stocks.</h9>
-                                 </br>
-                                 <a href="https://civilica.com/doc/870707/"><i class="ti-link"></i></a>
-                            </div>  
-                        </div>
-                    </div>              
+                <div class="experience-list" aria-label="Selected experience">
+                    <article class="experience-item">
+                        <span class="date">Feb 2026 — Present</span>
+                        <h3>Founder &amp; CTO / Senior AI Platform Architect</h3>
+                        <p>XAIDeep · Independent AI middleware &amp; LLM observability initiative. Prototyping guardrails and observable AI workflows.</p>
+                    </article>
+                    <article class="experience-item">
+                        <span class="date">Aug 2023 — Feb 2026</span>
+                        <h3>Senior Software Engineer</h3>
+                        <p>Pangian · San Francisco, USA (remote). Built semantic matching and AI features for a platform serving 400K+.</p>
+                    </article>
+                    <article class="experience-item">
+                        <span class="date">Mar 2021 — Nov 2022</span>
+                        <h3>Senior Software Engineer</h3>
+                        <p>Enviroble · London, UK (remote). Built software and data workflows for environmental sustainability.</p>
+                    </article>
+                    <article class="experience-item">
+                        <span class="date">Jan 2020 — Feb 2022</span>
+                        <h3>Software Engineer / Founder</h3>
+                        <p>Tradeoption · Mashhad, Iran. Developed algorithmic trading and predictive-data applications.</p>
+                    </article>
+                    <article class="experience-item">
+                        <span class="date">May 2015 — Nov 2019</span>
+                        <h3>Software Developer / Co-Founder</h3>
+                        <p>Class724 · Co-developed an online learning platform and automated deployment workflows.</p>
+                    </article>
                 </div>
             </div>
+        </section>
 
-        </div>
-    </section>
-    <!-- End of portfolio section -->
-
-
-    <!-- Contact Section -->
-    <section id="contact" class="position-relative section">
-        <div class="container text-center">
-            <h6 class="subtitle">Contact</h6>
-            <h6 class="section-title mb-4">Get In Touch With Me</h6>
-            <p class="mb-5 pb-4">There is no mail server connected, so please contact me by your email😃</p>
-
-            <div class="contact text-left">
-                <div class="form">
-                    <h6 class="subtitle">Available 24/7</h6>
-                    <h6 class="section-title mb-4">Get In Touch</h6>
-                    <form>
-                        <div class="form-group">
-                            <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter email" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Password" required>
-                        </div>
-                        <div class="form-group">
-                            <textarea name="contact-message" id="" cols="30" rows="5" class="form-control" placeholder="Message"></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-block rounded w-lg">Send Message</button>
-                    </form>
+        <section class="content-section section-border" id="expertise" aria-labelledby="expertise-title">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">What I work on</p>
+                    <h2 id="expertise-title">A broad toolkit, kept practical.</h2>
+                    <p>From building web products to exploring data and intelligent systems.</p>
                 </div>
-                <div class="contact-infos">
-                    <div class="item">
-                        <i class="ti-location-pin"></i>
-                        <div class="">
-                            <a href="https://github.com/mamirjamali">GitHub Account</a>
-                        </div>                          
-                    </div>
-
-                    <div class="item">
-                        <i class="ti-email"></i>
-                        <div class="mb-0">
-                            <h5>Email Address</h5>
-                            <p>mohammadamirjamali2020@gmail.com</p>
-                        </div>
-                    </div>
-                </div>                  
+                <div class="expertise-grid">
+                    <article class="expertise-card">
+                        <i class="ti-layout" aria-hidden="true"></i>
+                        <h3>Web &amp; backend</h3>
+                        <p>Python, Django, JavaScript, Node.js, React, PHP, Redis, Celery, and API development.</p>
+                    </article>
+                    <article class="expertise-card">
+                        <i class="ti-server" aria-hidden="true"></i>
+                        <h3>Systems &amp; infrastructure</h3>
+                        <p>Distributed systems, microservices, PostgreSQL, MongoDB, Kafka, Docker, AWS, and Kubernetes.</p>
+                    </article>
+                    <article class="expertise-card">
+                        <i class="ti-bar-chart" aria-hidden="true"></i>
+                        <h3>Machine learning</h3>
+                        <p>Neural networks, reinforcement learning, time series, scikit-learn, and TensorFlow.</p>
+                    </article>
+                    <article class="expertise-card">
+                        <i class="ti-pulse" aria-hidden="true"></i>
+                        <h3>Quant &amp; quantum</h3>
+                        <p>Algorithmic trading, MQL, quantum machine learning, Qiskit, and Cirq.</p>
+                    </article>
+                </div>
             </div>
-        </div>  
-        <div id="map" style="background-color: #6e6e6e;">
-        </div>      
-    </section>
-    <!-- End of Contact Section -->
+        </section>
 
-	
-	<!-- core  -->
+        <section class="content-section section-border" id="research" aria-labelledby="research-title">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Research &amp; publications</p>
+                    <h2 id="research-title">Questions worth exploring.</h2>
+                </div>
+                <div class="publication-grid">
+                    <article class="publication-card">
+                        <img class="publication-image" src="assets/imgs/btc.png" alt="Bitcoin research visualization" loading="lazy">
+                        <div class="publication-body">
+                            <span class="publication-type">Master's thesis</span>
+                            <h3>Predicting Bitcoin Price Using Bayesian Neural Network</h3>
+                            <a class="publication-link" href="assets/docs/Master_thesis.pdf">Read the thesis <i class="ti-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+                    <article class="publication-card">
+                        <img class="publication-image" src="assets/imgs/qun.avif" alt="Quantum computing illustration" loading="lazy">
+                        <div class="publication-body">
+                            <span class="publication-type">Conference paper</span>
+                            <h3>An Introduction to Quantum Computing: Advantages and Challenges</h3>
+                            <a class="publication-link" href="assets/docs/Quantom_computing.pdf">Read the paper <i class="ti-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+                    <article class="publication-card">
+                        <img class="publication-image" src="assets/imgs/gen.png" alt="Stock market research visualization" loading="lazy">
+                        <div class="publication-body">
+                            <span class="publication-type">Conference paper</span>
+                            <h3>Local Generalization Error and Exponential Moving Average for Stock Selection</h3>
+                            <a class="publication-link" href="https://civilica.com/doc/870707/" target="_blank" rel="noopener noreferrer">View publication <i class="ti-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-section" id="contact" aria-labelledby="contact-title">
+            <div class="container contact-inner">
+                <div>
+                    <p class="eyebrow">Contact</p>
+                    <h2 id="contact-title">Let's build something meaningful.</h2>
+                    <p>Have a project or an interesting problem in mind? I'd be glad to hear from you.</p>
+                </div>
+                <div class="contact-links">
+                    <a class="button-primary" href="mailto:mohammadamirjamali2020@gmail.com"><i class="ti-email" aria-hidden="true"></i> Email me</a>
+                    <a class="button-secondary" href="https://github.com/mamirjamali" target="_blank" rel="noopener noreferrer"><i class="ti-github" aria-hidden="true"></i> GitHub</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <span>© 2026 Amir Jamali</span>
+            <a href="#home">Back to top ↑</a>
+        </div>
+    </footer>
+
     <script src="assets/vendors/jquery/jquery-3.4.1.js"></script>
     <script src="assets/vendors/bootstrap/bootstrap.bundle.js"></script>
-    <!-- bootstrap 3 affix -->
-	<script src="assets/vendors/bootstrap/bootstrap.affix.js"></script>
-
-    <!-- steller js -->
-    <script src="assets/js/steller.js"></script>
-
 </body>
 </html>
