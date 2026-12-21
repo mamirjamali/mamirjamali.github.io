@@ -124,6 +124,9 @@
 
         .hero h1 span {
             color: var(--accent);
+            background: linear-gradient(transparent 78%, #dcebe3 78%);
+            -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
         }
 
         .hero-lead {
@@ -319,7 +322,7 @@
 
         .expertise-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(6, minmax(0, 1fr));
             gap: 16px;
         }
 
@@ -327,15 +330,36 @@
             height: 100%;
             padding: 22px 20px;
             border: 1px solid var(--line);
-            border-radius: 10px;
+            border-radius: 12px;
             background: var(--surface);
+            grid-column: span 2;
+            transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+        }
+
+        .expertise-card:nth-child(4) {
+            grid-column: 2 / span 2;
+        }
+
+        .expertise-card:nth-child(5) {
+            grid-column: 4 / span 2;
+        }
+
+        .expertise-card:hover {
+            border-color: #c6d9d0;
+            box-shadow: 0 12px 28px rgba(23, 42, 43, .07);
+            transform: translateY(-3px);
         }
 
         .expertise-card .ti {
-            display: inline-block;
+            display: grid;
+            width: 42px;
+            height: 42px;
             margin-bottom: 18px;
+            place-items: center;
+            border-radius: 12px;
             color: var(--accent);
-            font-size: 1.25rem;
+            background: #edf5f0;
+            font-size: 1.1rem;
         }
 
         .expertise-card h3 {
@@ -480,7 +504,15 @@
 
         @media (max-width: 991.98px) {
             .expertise-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+
+            .expertise-card:nth-child(4) {
+                grid-column: span 2;
+            }
+
+            .expertise-card:nth-child(5) {
+                grid-column: 2 / span 2;
             }
 
             .portrait-wrap {
@@ -537,6 +569,12 @@
                 grid-template-columns: 1fr;
             }
 
+            .expertise-card,
+            .expertise-card:nth-child(4),
+            .expertise-card:nth-child(5) {
+                grid-column: 1;
+            }
+
             .portrait-caption {
                 right: 0;
             }
@@ -587,8 +625,8 @@
                     <div class="col-md-8">
                         <div class="hero-copy">
                             <p class="eyebrow">Open-source maintainer · AI systems engineer</p>
-                            <h1 id="hero-title">Building thoughtful software for <span>complex problems.</span></h1>
-                            <p class="hero-lead">I build practical software for complex problems, with a focus on AI-enabled systems, backend engineering, and data.</p>
+                            <h1 id="hero-title">Engineering <span>reliable AI systems</span> for real-world impact.</h1>
+                            <p class="hero-lead">I build AI middleware, backend services, and data systems, with a focus on reliability, observability, and safety.</p>
                             <div class="button-row">
                                 <a class="button-primary" href="#research">Explore my research <i class="ti-arrow-down" aria-hidden="true"></i></a>
                                 <a class="button-secondary" href="mailto:mohammadamirjamali2020@gmail.com">Get in touch</a>
@@ -617,7 +655,7 @@
                 </div>
                 <div class="about-copy">
                     <p>My academic path began in Industrial Engineering and continued with a Master's in Information Technology Management (E-commerce). Along the way, an interest in computers grew into hands-on work in software, data, and machine learning.</p>
-                    <p>I've built products and startups, worked with large-scale data, and focused on dependable software. I now explore AI middleware, LLM observability, and practical RAG workflows.</p>
+                    <p>I've built products and startups, worked with large-scale data, and focused on dependable software. I now explore AI middleware, LLM observability, and practical RAG workflows. I'm also interested in sustainability and how technology can support a more sustainable future.</p>
                 </div>
                 <div class="experience-list" aria-label="Selected experience">
                     <article class="experience-item">
@@ -653,14 +691,19 @@
             <div class="container">
                 <div class="section-heading">
                     <p class="eyebrow">What I work on</p>
-                    <h2 id="expertise-title">A broad toolkit, kept practical.</h2>
-                    <p>From building web products to exploring data and intelligent systems.</p>
+                    <h2 id="expertise-title">A broad toolkit, applied to real-world systems.</h2>
+                    <p>From web products and scalable infrastructure to AI, machine learning, and quantitative research.</p>
                 </div>
                 <div class="expertise-grid">
                     <article class="expertise-card">
+                        <i class="ti-wand" aria-hidden="true"></i>
+                        <h3>AI &amp; LLM systems</h3>
+                        <p>AI middleware, LLM observability, RAG workflows, evaluation, and safety guardrails.</p>
+                    </article>
+                    <article class="expertise-card">
                         <i class="ti-layout" aria-hidden="true"></i>
                         <h3>Web &amp; backend</h3>
-                        <p>Python, Django, JavaScript, Node.js, React, PHP, Redis, Celery, and API development.</p>
+                        <p>Python, Django, JavaScript, Node.js, React, PHP, APIs, Redis, and Celery.</p>
                     </article>
                     <article class="expertise-card">
                         <i class="ti-server" aria-hidden="true"></i>
@@ -670,7 +713,7 @@
                     <article class="expertise-card">
                         <i class="ti-bar-chart" aria-hidden="true"></i>
                         <h3>Machine learning</h3>
-                        <p>Neural networks, reinforcement learning, time series, scikit-learn, and TensorFlow.</p>
+                        <p>Neural networks, reinforcement learning, time series, PyTorch, scikit-learn, and TensorFlow.</p>
                     </article>
                     <article class="expertise-card">
                         <i class="ti-pulse" aria-hidden="true"></i>
