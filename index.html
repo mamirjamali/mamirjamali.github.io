@@ -423,6 +423,58 @@
             line-height: 1.45;
         }
 
+        .ml-methods {
+            margin-top: 42px;
+            padding-top: 30px;
+            border-top: 1px solid var(--line);
+        }
+
+        .ml-methods-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 18px;
+        }
+
+        .ml-methods-heading h3 {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 650;
+            letter-spacing: -.03em;
+        }
+
+        .ml-methods-heading p {
+            max-width: 470px;
+            margin: 0;
+            color: var(--muted);
+            font-size: .88rem;
+        }
+
+        .ml-methods-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .ml-method-card {
+            padding: 20px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .6);
+        }
+
+        .ml-method-card h4 {
+            margin: 0 0 14px;
+            font-size: .92rem;
+            font-weight: 650;
+        }
+
+        .ml-method-card .expertise-skills {
+            padding-top: 0;
+            border-top: 0;
+        }
+
         .publication-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -555,6 +607,10 @@
                 grid-template-columns: repeat(4, minmax(0, 1fr));
             }
 
+            .ml-methods-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
             .portrait-wrap {
                 max-width: 230px;
             }
@@ -606,6 +662,16 @@
         @media (max-width: 575.98px) {
             .experience-list,
             .expertise-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ml-methods-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .ml-methods-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -847,6 +913,38 @@
                             <li>Playwright</li>
                         </ul>
                     </article>
+                </div>
+                <div class="ml-methods" aria-labelledby="ml-methods-title">
+                    <div class="ml-methods-heading">
+                        <h3 id="ml-methods-title">Machine Learning Methods</h3>
+                        <p>Neural-network architectures and learning methods I’m familiar with.</p>
+                    </div>
+                    <div class="ml-methods-grid">
+                        <article class="ml-method-card">
+                            <h4>Supervised &amp; Time-Series Models</h4>
+                            <ul class="expertise-skills" aria-label="Supervised and time-series methods">
+                                <li>Bayesian Neural Networks (BNN)</li>
+                                <li>Recurrent Neural Networks (RNN)</li>
+                                <li>ARIMA</li>
+                            </ul>
+                        </article>
+                        <article class="ml-method-card">
+                            <h4>Unsupervised Learning</h4>
+                            <ul class="expertise-skills" aria-label="Unsupervised learning methods">
+                                <li>K-means clustering</li>
+                                <li>Gaussian Mixture Models (GMM)</li>
+                            </ul>
+                        </article>
+                        <article class="ml-method-card">
+                            <h4>Reinforcement Learning</h4>
+                            <ul class="expertise-skills" aria-label="Reinforcement learning methods">
+                                <li>DQN</li>
+                                <li>PPO</li>
+                                <li>AlphaGo</li>
+                                <li>MuZero</li>
+                            </ul>
+                        </article>
+                    </div>
                 </div>
             </div>
         </section>
